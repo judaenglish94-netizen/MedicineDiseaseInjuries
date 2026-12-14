@@ -1,0 +1,1837 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>USA Soccer Camp Prep — Lesson 4: Medical Clinic, Sports Injuries & Recovery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Fredoka:wght@600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --space-dark: #050b14;
+      --space-blue: #0b192e;
+      --accent-blue: #0284c7;
+      --card-bg: rgba(13, 27, 42, 0.92);
+      --card-border: rgba(255, 255, 255, 0.85);
+      --text-main: #f8f9fa;
+      --text-muted: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Nunito', sans-serif;
+    }
+
+    body {
+      background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+      min-height: 100vh;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Starfield Background Effect */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background:
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 300px 80px, #ffffff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Header with judalogo.png */
+    .brand-header {
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 4px;
+      margin-bottom: 10px;
+      flex-shrink: 0;
+    }
+
+    .custom-logo {
+      max-width: 156px;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 15px rgba(0,0,0,0.7));
+      transition: transform 0.3s ease;
+      -webkit-mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+      mask-image: radial-gradient(ellipse at center, black 48%, transparent 74%);
+    }
+
+    .custom-logo:hover {
+      transform: scale(1.03);
+    }
+
+    /* Main Space Container */
+    .space-container {
+      width: 100%;
+      max-width: 880px;
+      background: var(--card-bg);
+      border-radius: 20px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.7);
+      border: 3px solid var(--card-border);
+      position: relative;
+      z-index: 1;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      height: 82vh;
+      min-height: 550px;
+    }
+
+    /* Custom Space Blue Scrollbar */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 8px;
+      height: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.6);
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #0284c7;
+      border-radius: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+    .custom-scrollbar {
+      scrollbar-width: thin;
+      scrollbar-color: #0284c7 rgba(15, 23, 42, 0.6);
+    }
+
+    /* Ruled Notebook Lines Inside Standard Writing Box (Block 3) */
+    .lined-writing-box {
+      background-color: #091322;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 31px,
+        rgba(56, 189, 248, 0.28) 31px,
+        rgba(56, 189, 248, 0.28) 32px
+      );
+      background-attachment: local;
+      line-height: 32px;
+      padding: 8px 16px;
+      font-size: 14px;
+      color: #f8fafc;
+      resize: vertical;
+    }
+
+    .lined-writing-box::placeholder {
+      color: #64748b;
+      line-height: 32px;
+    }
+  </style>
+</head>
+<body class="select-none">
+
+  <!-- Centered Logo Header -->
+  <header class="brand-header">
+    <img src="judalogo.png" alt="JM Logo" class="custom-logo" onerror="this.onerror=null; this.src='https://via.placeholder.com/160x160?text=JM+LOGO';">
+  </header>
+
+  <!-- Main Container -->
+  <main class="space-container">
+
+    <!-- Top Navigation Bar with Block-Divided Question Menu -->
+    <div id="top-nav-bar" class="hidden bg-slate-900/95 border-b border-slate-700 p-2 sm:px-4 flex flex-col gap-1.5 shrink-0">
+      <div class="flex items-center justify-between gap-2">
+        <button onclick="goToMenu()" class="bg-slate-800 hover:bg-slate-700 text-white border border-white/80 font-bold py-1 px-3 rounded-full text-xs transition flex items-center gap-1 shadow shrink-0">
+          ← Instructions
+        </button>
+        <span id="current-block-badge" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300 bg-sky-950/90 border border-sky-500/50 px-3 py-0.5 rounded-full">
+          Block 1 • Video Comprehension (Q1–Q25)
+        </span>
+      </div>
+
+      <!-- Block-Divided Question Navigator (Q1–Q27) -->
+      <div id="question-nav-menu" class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 pt-0.5">
+        <!-- Generated Dynamically -->
+      </div>
+    </div>
+
+    <!-- Persistent Block 1 Video Player (Visible ONLY during Block 1: Q1–Q25) -->
+    <div id="block1-video-wrapper" class="hidden bg-slate-950/95 border-b border-sky-500/40 px-3 py-2 shrink-0">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="inline-block w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          <span id="active-video-label" class="text-[11px] font-extrabold uppercase tracking-wider text-sky-300">
+            Video 1 (Q1–Q5): At the Pharmacy (pharmacy.mp4)
+          </span>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+          <button onclick="switchBlock1Video(1)" id="vid-tab-1" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border transition bg-sky-600 text-white border-white">
+            Vid 1: Pharmacy
+          </button>
+          <button onclick="switchBlock1Video(2)" id="vid-tab-2" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border transition bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700">
+            Vid 2: Feeling Sick
+          </button>
+          <button onclick="switchBlock1Video(3)" id="vid-tab-3" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border transition bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700">
+            Vid 3: Injuries
+          </button>
+          <button onclick="toggleVideoCollapse()" id="toggle-video-btn" class="text-[10px] font-bold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-sky-500/50 px-2.5 py-0.5 rounded-full transition ml-1">
+            Hide Video
+          </button>
+        </div>
+      </div>
+
+      <div id="video-player-box" class="w-full max-w-md mx-auto rounded-xl overflow-hidden border border-slate-700 bg-black shadow-lg">
+        <video id="lesson4-video" src="pharmacy.mp4" controls preload="metadata" class="w-full max-h-40 sm:max-h-44 object-contain bg-black">
+          Your browser does not support the HTML5 video tag.
+        </video>
+        <div class="bg-slate-900/95 px-3 py-1 flex items-center justify-between text-[10px] text-slate-400 border-t border-slate-800">
+          <span id="video-file-hint">Local file: <code>pharmacy.mp4</code></span>
+          <a id="video-youtube-link" href="https://www.youtube.com/watch?v=KPsui9dubG0" target="_blank" rel="noopener noreferrer" class="text-sky-400 hover:text-sky-300 underline font-bold">
+            Open Reference on YouTube ↗
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scrollable Content Area -->
+    <div id="app-content" class="p-4 sm:p-6 overflow-y-auto custom-scrollbar flex-1 min-h-0">
+      <!-- Welcome / Questions / Summary rendered here -->
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="text-center text-[11px] text-slate-400 mt-2.5 opacity-80 shrink-0 relative z-10">
+    <p>USA Soccer Camp Pre-Season Program • Lesson 4: Medical Clinic, Sports Injuries &amp; Recovery</p>
+    <p class="text-[9px] text-slate-500 mt-0.5">Interactive Online Training Module</p>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // VIDEO METADATA FOR BLOCK 1 (3 VIDEOS)
+    // =========================================================================
+    const block1Videos = {
+      1: {
+        title: "Video 1 (Q1–Q5): At the Pharmacy (pharmacy.mp4)",
+        src: "pharmacy.mp4",
+        yt: "https://www.youtube.com/watch?v=KPsui9dubG0"
+      },
+      2: {
+        title: "Video 2 (Q6–Q15): Feeling Sick & Doctor Visit (sick.mp4)",
+        src: "sick.mp4",
+        yt: "https://www.youtube.com/watch?v=VPM2WYQetEo"
+      },
+      3: {
+        title: "Video 3 (Q16–Q25): How to Talk About Injuries (injuries.mp4)",
+        src: "injuries.mp4",
+        yt: "https://www.youtube.com/watch?v=cZN5-oqVYM0"
+      }
+    };
+
+    // =========================================================================
+    // RAW QUESTION BANK (27 QUESTIONS ACROSS 3 BLOCKS)
+    // Block 1 (Q1–Q25):
+    //   - Q1–Q5: Video 1 (At the Pharmacy)
+    //   - Q6–Q15: Video 2 (Feeling Sick — Challenging Comprehension)
+    //   - Q16–Q25: Video 3 (Talking About Injuries — Challenging Comprehension)
+    // Block 2 (Q26): Match 5 Injuries to Their Definitions
+    // Block 3 (Q27): 150-Word Two-Paragraph Writing Production (Lined Box)
+    // =========================================================================
+
+    const rawBlock1MCQs = [
+      // -----------------------------------------------------------------------
+      // PART A: QUESTIONS 1–5 (VIDEO 1 — AT THE PHARMACY)
+      // -----------------------------------------------------------------------
+      {
+        block: 1,
+        videoNum: 1,
+        tier: 'Video 1 • Pharmacy (1–5)',
+        type: 'mcq',
+        category: 'Block 1 • Video 1: At the Pharmacy (Question 1 of 25)',
+        prompt: "What caused the customer's back injury, and when did the injury happen compared to his pharmacy visit?",
+        options: [
+          "He hurt his back moving heavy boxes in the morning, and he visited the pharmacy in the afternoon.",
+          "He pulled a muscle lifting weights in the afternoon, and he went to the pharmacy the next morning.",
+          "He fell down the stairs at night, and he visited a 24-hour emergency pharmacy right away.",
+          "He twisted his back playing soccer in the morning, and he stopped by the pharmacy at noon."
+        ],
+        correctIndex: 0,
+        explanation: "Time & cause check: The pharmacist greets him with 'Good afternoon', and the customer explains: 'I hurt my back... I was moving some heavy boxes this morning.'"
+      },
+      {
+        block: 1,
+        videoNum: 1,
+        tier: 'Video 1 • Pharmacy (1–5)',
+        type: 'mcq',
+        category: 'Block 1 • Video 1: At the Pharmacy (Question 2 of 25)',
+        prompt: "Which TWO safety questions does the pharmacist ask BEFORE recommending ibuprofen?",
+        options: [
+          "'Are you allergic to any medicines?' and 'Are you on any medication?'",
+          "'Have you eaten anything today?' and 'Do you have a high fever?'",
+          "'Do you have a prescription from a doctor?' and 'How old are you?'",
+          "'Have you ever taken ibuprofen before?' and 'Do you have stomach problems?'"
+        ],
+        correctIndex: 0,
+        explanation: "Before handing over the box, the pharmacist checks for allergies ('Are you allergic to any medicines?') and drug interactions ('Are you on any medication?')."
+      },
+      {
+        block: 1,
+        videoNum: 1,
+        tier: 'Video 1 • Pharmacy (1–5)',
+        type: 'mcq',
+        category: 'Block 1 • Video 1: At the Pharmacy (Question 3 of 25)',
+        prompt: "What are the EXACT dosage instructions the pharmacist gives for the ibuprofen?",
+        options: [
+          "Take two tablets every 4 to 6 hours.",
+          "Take one tablet every 8 hours after meals.",
+          "Take two tablets twice a day before sleeping.",
+          "Take three tablets every 2 to 3 hours until the pain stops."
+        ],
+        correctIndex: 0,
+        explanation: "When the customer asks 'How many do I have to take?', the pharmacist says: 'Take two every 4 to 6 hours.'"
+      },
+      {
+        block: 1,
+        videoNum: 1,
+        tier: 'Video 1 • Pharmacy (1–5)',
+        type: 'mcq',
+        category: 'Block 1 • Video 1: At the Pharmacy (Question 4 of 25)',
+        prompt: "According to the pharmacist's warning, when should the customer go and see his doctor?",
+        options: [
+          "If his back isn't better in 2 or 3 days.",
+          "Immediately if the pain doesn't disappear within 30 minutes.",
+          "Only if he finishes the entire box of ibuprofen after two weeks.",
+          "Before taking his very first dose of ibuprofen."
+        ],
+        correctIndex: 0,
+        explanation: "Safety instruction: 'And if it isn't better in 2 or 3 days, go and see your doctor.'"
+      },
+      {
+        block: 1,
+        videoNum: 1,
+        tier: 'Video 1 • Pharmacy (1–5)',
+        type: 'mcq',
+        category: 'Block 1 • Video 1: At the Pharmacy (Question 5 of 25)',
+        prompt: "In the question 'Are you on any medication?', what does 'to be on medication' mean, and how much did the medicine cost?",
+        options: [
+          "It means currently taking medicine regularly; the ibuprofen cost $3.99.",
+          "It means being allergic to prescription pills; the ibuprofen cost $5.99.",
+          "It means carrying medicine in your bag; the ibuprofen cost $13.99.",
+          "It means having health insurance coverage; the ibuprofen was free."
+        ],
+        correctIndex: 0,
+        explanation: "In medical English, 'Are you on any medication?' asks if you are currently taking any regular medicine. At the end, the pharmacist charges '$3.99, please'."
+      },
+
+      // -----------------------------------------------------------------------
+      // PART B: QUESTIONS 6–15 (VIDEO 2 — FEELING SICK: CHALLENGING COMPREHENSION)
+      // -----------------------------------------------------------------------
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 6 of 25)',
+        prompt: "Before Emily's scene with Dr. Green even begins, WHICH THREE symptoms does the host mention when complaining that he feels 'miserable'?",
+        options: [
+          "A headache, a fever, and a runny (running) nose.",
+          "A sore throat, a terrible cough, and a stomachache.",
+          "Back pain, dizziness, and extreme exhaustion.",
+          "An earache, chills, and a sprained wrist."
+        ],
+        correctIndex: 0,
+        explanation: "Attention check on the opening scene! The host sneezes and says: 'I'm sick. I have a headache, a fever, and a running nose, and I just feel miserable.'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 7 of 25)',
+        prompt: "When Dr. Green asks 'What's the matter, Emily?', what are the FIRST THREE symptoms she describes BEFORE the doctor suggests she has a cold?",
+        options: [
+          "A terrible cough, her stomach hurts, and she can't stop sneezing.",
+          "A high fever, a sore throat, and blurry vision.",
+          "A migraine headache, dizziness, and constant tiredness.",
+          "A runny nose, chest pain, and loss of appetite."
+        ],
+        correctIndex: 0,
+        explanation: "Exact dialogue sequence: First Emily says 'I've got a terrible cough'; when asked 'What else is wrong?', she adds 'My stomach hurts and I can't stop sneezing'—and then Dr. Green says 'It sounds like you have a cold.'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 8 of 25)',
+        prompt: "Pay close attention to the frequency adverbs Emily uses: which symptom happens 'sometimes', and which state does she feel 'always'?",
+        options: [
+          "She sometimes feels dizzy, and she is always tired.",
+          "She sometimes has a fever, and she is always sneezing.",
+          "She sometimes has a stomachache, and she is always dizzy.",
+          "She sometimes feels cold, and she is always coughing."
+        ],
+        correctIndex: 0,
+        explanation: "Precision listening check! Emily says: 'I also have a headache and sometimes I feel dizzy' and then adds 'I think I have a sore throat and I'm always tired.'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 9 of 25)',
+        prompt: "What are the EXACT THREE instructions Dr. Green gives Emily using 'You should...'?",
+        options: [
+          "Stay home tomorrow, take some aspirin, and go to bed.",
+          "Drink hot tea, take antibiotics, and come back next week.",
+          "Take cough syrup, skip dinner tonight, and sleep for 12 hours.",
+          "Go to the hospital, get a blood test, and wear a face mask."
+        ],
+        correctIndex: 0,
+        explanation: "Exact doctor's orders: 'You should stay home tomorrow, you should take some aspirin, and go to bed.'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 10 of 25)',
+        prompt: "How does Emily confirm that she understood Dr. Green's advice regarding her schedule the next day?",
+        options: [
+          "She asks: 'So I shouldn't go to work tomorrow, is that right?'",
+          "She says: 'So I must stay in the hospital overnight, correct?'",
+          "She asks: 'Can I still go to soccer practice if I take aspirin?'",
+          "She says: 'I will go to school in the morning and rest in the afternoon.'"
+        ],
+        correctIndex: 0,
+        explanation: "Emily paraphrases 'You should stay home tomorrow' into a negative modal check: 'So I shouldn't go to work tomorrow, is that right?'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 11 of 25)',
+        prompt: "What follow-up protocol does Dr. Green give Emily if she does NOT feel better the next day?",
+        options: [
+          "Call the nurse so they can make another appointment.",
+          "Go straight to the pharmacy and buy stronger medicine.",
+          "Double her dose of aspirin and wait three more days.",
+          "Send an email to the clinic and stay in bed all week."
+        ],
+        correctIndex: 0,
+        explanation: "Detail check! Dr. Green tells her: 'Well, see how you feel tomorrow. If you don't feel better, call the nurse and we'll make another appointment.'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 12 of 25)',
+        prompt: "What happens right as Emily thanks Dr. Green and begins to leave the examination room?",
+        options: [
+          "She leaves her aspirin behind, and Dr. Green calls out: 'Wait, you forgot your aspirin!'",
+          "She drops her purse on the floor and suddenly feels dizzy again.",
+          "She asks the doctor to write a medical note for her boss.",
+          "She starts sneezing uncontrollably and asks for a box of tissues."
+        ],
+        correctIndex: 0,
+        explanation: "End-of-scene catch! Right after Emily says 'Thank you, Doctor. I really appreciate it' and starts walking away, Dr. Green stops her: 'Wait, you forgot your aspirin!'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 13 of 25)',
+        prompt: "Which TWO synonymous questions does the lesson teach for asking someone what is wrong when they look ill?",
+        options: [
+          "'What's the matter?' and 'What's wrong?'",
+          "'How old are you?' and 'Where do you live?'",
+          "'What do you do?' and 'How much is it?'",
+          "'Who is your doctor?' and 'When did you arrive?'"
+        ],
+        correctIndex: 0,
+        explanation: "The lesson highlights two natural expressions to check on a sick person: 'What's the matter?' and 'What's wrong?'"
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 14 of 25)',
+        prompt: "According to the grammar explanation in the video, why is saying 'Emily has cough' or 'I have sore throat' incorrect in English?",
+        options: [
+          "Because singular countable illnesses/symptoms require the indefinite article 'a' ('a cough', 'a sore throat', 'a headache', 'a cold').",
+          "Because you must always use the verb 'to be' instead of 'to have' ('Emily is cough').",
+          "Because illnesses are always plural in American English ('coughs', 'headaches').",
+          "Because you must use 'the' before every medical symptom ('the cough', 'the cold')."
+        ],
+        correctIndex: 0,
+        explanation: "Grammar rule from the lesson: When talking about common illnesses in English, use 'to have' + 'a': 'to have a cough, a headache, a sore throat, a cold'."
+      },
+      {
+        block: 1,
+        videoNum: 2,
+        tier: 'Video 2 • Feeling Sick (6–15)',
+        type: 'mcq',
+        category: 'Block 1 • Video 2: Feeling Sick (Question 15 of 25)',
+        prompt: "At the very end of the video, what desperate wish does the sick host express before counting 'one, two, three'?",
+        options: [
+          "'I'll do anything if I can just sleep 5 minutes tonight.'",
+          "'I'll pay a hundred dollars for a hot bowl of chicken soup.'",
+          "'I promise I will never go outside without a jacket again.'",
+          "'I wish Dr. Green could give me a shot to cure this cold.'"
+        ],
+        correctIndex: 0,
+        explanation: "Final line check! Exhausted from his cold, the host sighs: 'I'll do anything if I can just sleep 5 minutes tonight.'"
+      },
+
+      // -----------------------------------------------------------------------
+      // PART C: QUESTIONS 16–25 (VIDEO 3 — HOW TO TALK ABOUT INJURIES: CHALLENGING)
+      // -----------------------------------------------------------------------
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 16 of 25)',
+        prompt: "How did Erica sprain her ankle at the beginning of the conversation, and what did the doctor confirm?",
+        options: [
+          "She stepped off a curb, got startled by a bicyclist, landed wrong and twisted it; the doctor said nothing was broken—just a sprain.",
+          "She slipped on wet grass during a soccer match; the doctor said she had a hairline fracture and needed a cast.",
+          "She tripped while running down concrete stairs; the doctor said she tore two ankle tendons.",
+          "She fell off her bicycle while doing a wheelie; the doctor said she dislocated her ankle joint."
+        ],
+        correctIndex: 0,
+        explanation: "Erica explains: 'I went to step off the curb when a bicyclist came out of nowhere. I was so surprised that I landed wrong and twisted my ankle... the doctor said there's nothing broken, it's just a sprain.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 17 of 25)',
+        prompt: "What minor injury does Sam complain is 'killing' him right now, and how does he define it?",
+        options: [
+          "A splinter — a small piece of wood lodged inside his skin.",
+          "A blister — a fluid bubble on his heel from wearing new cleats.",
+          "A paper cut — a shallow slice across his index finger.",
+          "A bruise — a dark purple mark on his shin from a tackle."
+        ],
+        correctIndex: 0,
+        explanation: "Sam interrupts Erica's sprained ankle story to say: 'I have a splinter right now and it's killing me... there is a small piece of wood lodged inside my skin and it really hurts.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 18 of 25)',
+        prompt: "How did Sam get the scar on his hand, and why does Erica mock his story as NOT being 'hardcore'?",
+        options: [
+          "He cut his hand climbing a chain-link fence with metal barbs at a birthday party, but it didn't even need stitches—the doctor just put a Band-Aid on it.",
+          "He burned his hand cooking on a grill, and the nurse only put a small piece of tape on it.",
+          "He scraped his palm falling off a skateboard, and he cried in front of all his friends.",
+          "He pinched his finger in a car door, and it didn't even bleed or leave a mark."
+        ],
+        correctIndex: 0,
+        explanation: "Sam cut his hand climbing the last chain-link fence at a birthday party, but admits 'the doctor said it would close itself without needing stitches'—so Erica jokes: 'Did the doctor just put a Band-Aid on it and kiss it all better? It's like more of a little scrape than an actual wound.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 19 of 25)',
+        prompt: "How did Erica get a black eye in high school, and what treatment did she use for it?",
+        options: [
+          "A senior girl was picking on Erica's little brother, and when Erica told her to leave him alone, the girl punched her in the face; Erica just iced it and waited for the bruise to fade.",
+          "She got hit in the face by a line-drive baseball during gym class; she had to wear an eye patch for three weeks.",
+          "She walked into an open locker door in the school hallway; she took strong prescription painkillers.",
+          "She collided heads with a teammate during soccer practice; she went to urgent care for stitches."
+        ],
+        correctIndex: 0,
+        explanation: "Erica stood up for her little brother against a senior bully who punched her in the face. To treat a black eye (a bruise around the eye), she explains: 'Nothing much, just ice it and wait for the bruise to fade.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 20 of 25)',
+        prompt: "What mistake does Sam make when describing his Frisbee injury, and what was his EXACT recovery timeline after surgery?",
+        options: [
+          "He first says he 'broke' his knee/ligament instead of 'tore' his ligament; after surgery, he was on crutches for 2 weeks and wore a leg brace for 6 more weeks.",
+          "He first says he 'sprained' his kneecap instead of 'fractured' it; after surgery, he had a full cast for 4 weeks and used a wheelchair for 2 weeks.",
+          "He first says he 'dislocated' his shin instead of 'strained' his calf; after surgery, he was on crutches for 6 weeks and wore a sling for 2 weeks.",
+          "He first says he 'twisted' his hip instead of 'pulled' a hamstring; he didn't need surgery and recovered in 3 days."
+        ],
+        correctIndex: 0,
+        explanation: "Vocabulary & timeline check: Erica corrects him ('You can't break your knee... Oh, you mean you tore your ligament'). Sam confirms he jumped to catch a Frisbee, landed sideways, had surgery, was 'on crutches for two weeks and then wore a leg brace for six more weeks'."
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 21 of 25)',
+        prompt: "When Erica's phone alarm rings to remind her to treat her swollen ankle, what are the THREE things she uses/takes and WHY?",
+        options: [
+          "1. An ice pack (to keep the swelling down); 2. An elastic bandage (to compress the joint and reduce swelling); 3. Ibuprofen/painkillers (to dull the pain).",
+          "1. A heating pad (to warm the muscle); 2. A plaster cast (to immobilize the foot); 3. Antibiotics (to prevent infection).",
+          "1. Cold water spray (to numb the skin); 2. Wooden crutches (to walk to class); 3. Aspirin (to lower her fever).",
+          "1. Ice cubes in a towel (to stop bleeding); 2. A sling (to elevate her leg); 3. Cough syrup (to help her sleep)."
+        ],
+        correctIndex: 0,
+        explanation: "Medical recovery breakdown: Erica explains that swollen means bigger due to trapped fluids (usually blood), so she uses an ice pack ('helps keep the swelling down'), a bandage ('helps compress the joint and reduce swelling too'), and ibuprofen ('painkillers... done a good job at dulling the pain')."
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 22 of 25)',
+        prompt: "How did Erica dislocate her shoulder as a teenager, and what did urgent care doctors have to do?",
+        options: [
+          "She was trying to show off doing a wheelie on her bike while making eye contact with a boy she liked, lost concentration, fell onto her shoulder, and urgent care had to pop her arm back into its socket.",
+          "She fell off a horse during summer camp, broke her collarbone, and had to wear a heavy plaster cast for two months.",
+          "She dived for a soccer ball as a goalkeeper, landed on her elbow, and needed emergency shoulder surgery.",
+          "She slipped on ice walking to school, dislocated her wrist, and put it back in place by herself."
+        ],
+        correctIndex: 0,
+        explanation: "Erica admits she was trying to show off doing a wheelie on her bike for a boy she liked, lost focus, heard a 'pop' when her arm came 'totally out of its socket', and her dad took her to urgent care 'to pop it back in'."
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 23 of 25)',
+        prompt: "Why didn't Erica get a cast for her dislocated shoulder, and what did she have to wear instead?",
+        options: [
+          "Because you can't put a cast on a shoulder, so she had to wear a sling instead.",
+          "Because casts were too expensive at urgent care, so she wrapped it in a towel.",
+          "Because she wanted people to sign her shirt instead of signing a plaster cast.",
+          "Because the doctor told her to move her arm constantly without any support."
+        ],
+        correctIndex: 0,
+        explanation: "When Sam asks 'Did you get a cast on it?', Erica replies: 'No, you can't get a cast on your shoulder, but I did have to wear a sling for a while.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 24 of 25)',
+        prompt: "At the end of the video, Sam says he 'threw his back out' and clarifies the difference between 'strain' and 'sprain'. What is the EXACT rule?",
+        options: [
+          "You STRAIN muscles and tendons, and you SPRAIN ligaments.",
+          "You SPRAIN muscles and bones, and you STRAIN skin and nerves.",
+          "You STRAIN joints and cartilage, and you SPRAIN broken ribs.",
+          "There is no difference—'strain' is British English and 'sprain' is American English."
+        ],
+        correctIndex: 0,
+        explanation: "Key sports medicine distinction from the video: 'You strain muscles and tendons, and you sprain ligaments.'"
+      },
+      {
+        block: 1,
+        videoNum: 3,
+        tier: 'Video 3 • Sports & Real Injuries (16–25)',
+        type: 'mcq',
+        category: 'Block 1 • Video 3: Talking About Injuries (Question 25 of 25)',
+        prompt: "What happens in the comedic '50 years later' ending when Sam tries to top Erica's injury stories?",
+        options: [
+          "Sam throws his back out just trying to sit up/gesture, and Erica declares she wins because 'going deaf is more hardcore than any of my injuries' (and Sam can't hear her).",
+          "Sam accidentally breaks his leg falling off the couch, and Erica calls 911 for an ambulance.",
+          "Both of them forget all their stories and ask the viewers to tell them who won.",
+          "Sam pulls out a trophy and awards himself first place for the splinter injury."
+        ],
+        correctIndex: 0,
+        explanation: "In the '50 years later' sketch, Sam strains his back mid-sentence, and Erica jokes: 'Okay fine, you win—going deaf is more hardcore than any of my injuries', to which elderly Sam replies: 'What did I win?'"
+      }
+    ];
+
+    // =========================================================================
+    // BLOCK 2 (Q26): MATCH THE 5 INJURIES TO THEIR DEFINITIONS
+    // =========================================================================
+    const rawBlock2Matching = {
+      block: 2,
+      type: 'match_injuries',
+      category: 'Block 2 • Sports Injury Vocabulary Matching',
+      prompt: "Click an injury button on the left (1–5), then click its exact medical definition on the right to connect all 5 sports & everyday injuries!",
+      pairs: [
+        {
+          id: 'inj_sprain',
+          term: '1. Sprain',
+          definition: 'An injury caused by twisting a joint so that the ligaments are stretched or torn without breaking any bone.'
+        },
+        {
+          id: 'inj_strain',
+          term: '2. Strain',
+          definition: 'An injury caused by overstretching or pulling a muscle or tendon (such as throwing your back out).'
+        },
+        {
+          id: 'inj_dislocation',
+          term: '3. Dislocated Shoulder',
+          definition: 'A painful joint injury where the top of the upper arm bone pops completely out of its socket.'
+        },
+        {
+          id: 'inj_torn_ligament',
+          term: '4. Torn Ligament',
+          definition: 'A severe rupture of the tough tissue connecting bones in a joint (like the knee), often requiring surgery, crutches, and a brace.'
+        },
+        {
+          id: 'inj_splinter',
+          term: '5. Splinter',
+          definition: 'A tiny, sharp piece of wood, glass, or metal lodged just under the surface of the skin.'
+        }
+      ],
+      explanation: "Great job mastering the 5 core injury terms! Remember the golden rule from the lesson: you <strong>sprain</strong> ligaments (joints), you <strong>strain</strong> muscles/tendons, a <strong>dislocation</strong> pushes a bone out of its socket, a <strong>torn ligament</strong> often needs surgery and a brace, and a <strong>splinter</strong> is a tiny sliver stuck in your skin."
+    };
+
+    // =========================================================================
+    // BLOCK 3 (Q27): GUIDED WRITING PRODUCTION (LINED BOX, >= 150 WORDS, 2 PARAGRAPHS)
+    // =========================================================================
+    const rawBlock3Writing = {
+      block: 3,
+      type: 'writing_lined',
+      category: 'Block 3 • Guided Writing Production (Minimum 150 Words • 2 Paragraphs)',
+      prompt: "Write a well-structured two-paragraph text in English explaining:\n• Paragraph 1: How soccer players can prevent injuries before and during training or matches (warm-ups, stretching, hydration, proper gear, resting).\n• Paragraph 2: How to properly treat a sports injury if one happens (R.I.C.E. method—rest, ice, compression, elevation—painkillers, braces/slings, and when to see a doctor).\n\nStrict Rules: Write inside the lined box below. You MUST write at least 150 words divided into 2 clear paragraphs (separated by a blank line). The 'Submit Answer' button will only appear once both requirements are met. Your text will be checked for spelling, capitalization, and punctuation!"
+    };
+
+    // =========================================================================
+    // STATE & RANDOMIZATION ENGINE
+    // =========================================================================
+    let questionsData = [];
+    let currentView = 'welcome';
+    let currentQuestionIndex = 0;
+    let userAnswers = {};
+    let checkedQuestions = {};
+    let videoCollapsed = false;
+    let activeVideoId = 1;
+
+    // Block 2 Matching State
+    let shuffledDefinitions = [];
+    let selectedTermId = null;
+    let matchedPairs = {}; // { termId: defId }
+
+    // Block 3 Writing Evaluation Result
+    let writingAuditResult = null;
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildRandomizedQuiz() {
+      let prevCorrectIdx = -1;
+      let prevPrevCorrectIdx = -1;
+
+      const randomizedBlock1MCQs = rawBlock1MCQs.map((q) => {
+        const indexedOpts = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex
+        }));
+
+        let shuffledOpts = shuffleArray(indexedOpts);
+        let newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+
+        let guard = 0;
+        while (
+          (newCorrectIdx === prevCorrectIdx ||
+            (prevPrevCorrectIdx !== -1 &&
+              prevCorrectIdx - prevPrevCorrectIdx === newCorrectIdx - prevCorrectIdx &&
+              Math.abs(newCorrectIdx - prevCorrectIdx) === 1)) &&
+          guard < 30
+        ) {
+          shuffledOpts = shuffleArray(indexedOpts);
+          newCorrectIdx = shuffledOpts.findIndex(o => o.isCorrect);
+          guard++;
+        }
+
+        prevPrevCorrectIdx = prevCorrectIdx;
+        prevCorrectIdx = newCorrectIdx;
+
+        return {
+          ...q,
+          options: shuffledOpts.map(o => o.text),
+          correctIndex: newCorrectIdx
+        };
+      });
+
+      // Shuffle right-hand definitions for Block 2 so they aren't aligned 1-to-1
+      shuffledDefinitions = shuffleArray(
+        rawBlock2Matching.pairs.map(p => ({ id: p.id, definition: p.definition }))
+      );
+
+      questionsData = [
+        ...randomizedBlock1MCQs,
+        rawBlock2Matching,
+        rawBlock3Writing
+      ];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      buildRandomizedQuiz();
+      renderWelcomeScreen();
+    });
+
+    function startQuiz() {
+      buildRandomizedQuiz();
+      currentView = 'quiz';
+      currentQuestionIndex = 0;
+      userAnswers = {};
+      checkedQuestions = {};
+      selectedTermId = null;
+      matchedPairs = {};
+      writingAuditResult = null;
+      videoCollapsed = false;
+      activeVideoId = 1;
+
+      document.getElementById('top-nav-bar').classList.remove('hidden');
+      syncVideoToQuestion(0);
+      updateVideoVisibility();
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function goToMenu() {
+      currentView = 'welcome';
+      document.getElementById('top-nav-bar').classList.add('hidden');
+      document.getElementById('block1-video-wrapper').classList.add('hidden');
+      const vid = document.getElementById('lesson4-video');
+      if (vid) vid.pause();
+      renderWelcomeScreen();
+    }
+
+    function syncVideoToQuestion(idx) {
+      if (idx >= 0 && idx <= 24) {
+        const q = questionsData[idx];
+        if (q && q.videoNum && q.videoNum !== activeVideoId) {
+          switchBlock1Video(q.videoNum, true);
+        }
+      }
+    }
+
+    function switchBlock1Video(vidNum, keepCollapsedState = false) {
+      activeVideoId = vidNum;
+      const meta = block1Videos[vidNum];
+      if (!meta) return;
+
+      const label = document.getElementById('active-video-label');
+      const vidEl = document.getElementById('lesson4-video');
+      const hintEl = document.getElementById('video-file-hint');
+      const ytEl = document.getElementById('video-youtube-link');
+
+      if (label) label.textContent = meta.title;
+      if (vidEl && vidEl.getAttribute('src') !== meta.src) {
+        vidEl.pause();
+        vidEl.setAttribute('src', meta.src);
+        vidEl.load();
+      }
+      if (hintEl) hintEl.innerHTML = `Local file: <code>${meta.src}</code>`;
+      if (ytEl) ytEl.href = meta.yt;
+
+      [1, 2, 3].forEach(n => {
+        const tab = document.getElementById(`vid-tab-${n}`);
+        if (!tab) return;
+        if (n === vidNum) {
+          tab.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full border transition bg-sky-600 text-white border-white";
+        } else {
+          tab.className = "text-[10px] font-extrabold px-2 py-0.5 rounded-full border transition bg-slate-800 text-slate-300 border-slate-600 hover:bg-slate-700";
+        }
+      });
+
+      if (!keepCollapsedState && videoCollapsed) {
+        toggleVideoCollapse();
+      }
+    }
+
+    // Show video ONLY during Block 1 (Questions 1 to 25 -> index 0 to 24)
+    function updateVideoVisibility() {
+      const videoWrapper = document.getElementById('block1-video-wrapper');
+      const vid = document.getElementById('lesson4-video');
+      if (currentView === 'quiz' && currentQuestionIndex <= 24) {
+        videoWrapper.classList.remove('hidden');
+      } else {
+        videoWrapper.classList.add('hidden');
+        if (vid) vid.pause();
+      }
+    }
+
+    function toggleVideoCollapse() {
+      const box = document.getElementById('video-player-box');
+      const btn = document.getElementById('toggle-video-btn');
+      videoCollapsed = !videoCollapsed;
+      if (videoCollapsed) {
+        box.classList.add('hidden');
+        btn.textContent = 'Show Video';
+      } else {
+        box.classList.remove('hidden');
+        btn.textContent = 'Hide Video';
+      }
+    }
+
+    // =========================================================================
+    // WELCOME SCREEN (INSTRUCTIONS + START QUIZ BUTTON)
+    // =========================================================================
+    function renderWelcomeScreen() {
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="text-center py-2 space-y-4">
+          <div class="inline-block bg-sky-900/60 text-sky-300 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider border border-sky-500/50">
+            USA Soccer Camp Pre-Season • Lesson 4
+          </div>
+          <h1 class="text-xl sm:text-2xl font-bold text-white tracking-tight">
+            Medical Clinic, Sports Injuries, Recovery &amp; Common Illnesses
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed">
+            Welcome to <strong>Lesson 4</strong>! Today you will master essential medical &amp; athletic English: talking to a pharmacist about pain and dosage, describing cold/flu symptoms to a doctor, distinguishing real sports injuries, and writing a structured injury-prevention &amp; recovery guide.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-3xl mx-auto pt-1 text-left">
+            <div class="bg-slate-800/85 border border-sky-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 1 • Questions 1 to 25</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">3-Video Medical &amp; Injury Challenge</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                <strong>Q1–Q5:</strong> Pharmacy &amp; dosage.<br>
+                <strong>Q6–Q15:</strong> Doctor visit &amp; cold symptoms.<br>
+                <strong>Q16–Q25:</strong> Real injuries, treatment &amp; recovery stories.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/85 border border-amber-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-amber-400">Block 2 • Question 26</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">Match 5 Injuries to Definitions</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Click the injury buttons (<em>Sprain</em>, <em>Strain</em>, <em>Dislocated Shoulder</em>, <em>Torn Ligament</em>, <em>Splinter</em>) and connect each one to its accurate definition.
+              </p>
+            </div>
+
+            <div class="bg-slate-800/85 border border-emerald-500/50 p-3.5 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Block 3 • Question 27</span>
+              <h3 class="text-sm font-bold text-white mt-0.5">2-Paragraph Lined Essay (150+ Words)</h3>
+              <p class="text-xs text-slate-300 mt-1 leading-relaxed">
+                Write inside the lined notebook box about <strong>injury prevention</strong> (Paragraph 1) and <strong>injury treatment</strong> (Paragraph 2). Checked for spelling, capitalization, and punctuation.
+              </p>
+            </div>
+          </div>
+
+          <div class="bg-slate-900/80 border border-slate-700 rounded-xl p-3 max-w-2xl mx-auto text-xs text-slate-300">
+            <strong>Controls:</strong> Use the block-divided menu bar at the top to navigate any question anytime, and use <strong>Previous</strong>, <strong>Check / Submit Answer</strong>, and <strong>Next</strong> at the bottom.
+          </div>
+
+          <div class="pt-2">
+            <button onclick="startQuiz()" class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-3 px-9 rounded-full text-sm transition shadow-xl uppercase tracking-wide">
+              Start quiz →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TOP NAVIGATION MENU WITH BLOCK DIVISIONS (1–25 | 26 | 27)
+    // =========================================================================
+    function renderQuestionMenu() {
+      const navMenu = document.getElementById('question-nav-menu');
+      const blockBadge = document.getElementById('current-block-badge');
+
+      if (currentQuestionIndex <= 24) {
+        blockBadge.textContent = "Block 1 • Medical & Injury Videos (Q1–Q25)";
+      } else if (currentQuestionIndex === 25) {
+        blockBadge.textContent = "Block 2 • Match 5 Injuries to Definitions (Q26)";
+      } else {
+        blockBadge.textContent = "Block 3 • 2-Paragraph Lined Writing Production (Q27)";
+      }
+
+      const blocksMeta = [
+        { label: "Block 1", start: 0, end: 24 },
+        { label: "Block 2", start: 25, end: 25 },
+        { label: "Block 3", start: 26, end: 26 }
+      ];
+
+      let menuHTML = '';
+
+      blocksMeta.forEach((b) => {
+        menuHTML += `
+          <div class="flex items-center gap-1 bg-slate-800/80 border border-slate-700 px-2 py-1 rounded-xl shrink-0">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 mr-1">${b.label}:</span>
+        `;
+
+        for (let idx = b.start; idx <= b.end; idx++) {
+          const isAnswered = isQuestionAnswered(idx);
+          const isChecked = checkedQuestions[idx] || false;
+
+          let btnClasses = "w-6 h-6 rounded-md text-[11px] font-bold transition flex items-center justify-center border shrink-0 ";
+
+          if (idx === currentQuestionIndex) {
+            btnClasses += "bg-sky-600 text-white border-white ring-2 ring-sky-400 ";
+          } else if (isChecked) {
+            const score = checkQuestionScore(idx);
+            if (score >= 0.9) {
+              btnClasses += "bg-emerald-900/90 text-emerald-300 border-emerald-500 ";
+            } else if (score > 0) {
+              btnClasses += "bg-amber-900/90 text-amber-200 border-amber-500 ";
+            } else {
+              btnClasses += "bg-red-900/90 text-red-300 border-red-500 ";
+            }
+          } else if (isAnswered) {
+            btnClasses += "bg-sky-900/80 text-sky-200 border-sky-400 ";
+          } else {
+            btnClasses += "bg-slate-900 text-slate-300 border-slate-600 hover:bg-slate-700 ";
+          }
+
+          menuHTML += `
+            <button onclick="jumpToQuestion(${idx})" class="${btnClasses}">
+              ${idx + 1}
+            </button>
+          `;
+        }
+
+        menuHTML += `</div>`;
+      });
+
+      navMenu.innerHTML = menuHTML;
+    }
+
+    function jumpToQuestion(idx) {
+      currentQuestionIndex = idx;
+      syncVideoToQuestion(idx);
+      updateVideoVisibility();
+      renderQuestionMenu();
+      renderCurrentQuestion();
+      document.getElementById('app-content').scrollTop = 0;
+    }
+
+    // =========================================================================
+    // WORD & PARAGRAPH COUNTER FOR BLOCK 3 WRITING
+    // =========================================================================
+    function getWritingStats(text) {
+      const raw = String(text || '');
+      const words = raw.trim().length === 0
+        ? []
+        : raw.trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w));
+
+      // Paragraphs separated by one or more newlines with actual words
+      const paragraphs = raw
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(p => p.split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length >= 3);
+
+      return {
+        wordCount: words.length,
+        paragraphCount: paragraphs.length,
+        paragraphs
+      };
+    }
+
+    function isQuestionAnswered(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') {
+        return userAnswers[idx] !== undefined;
+      } else if (q.type === 'match_injuries') {
+        return Object.keys(matchedPairs).length === q.pairs.length;
+      } else if (q.type === 'writing_lined') {
+        const stats = getWritingStats(userAnswers[idx] || '');
+        return stats.wordCount >= 150 && stats.paragraphCount === 2;
+      }
+      return false;
+    }
+
+    function checkQuestionScore(idx) {
+      const q = questionsData[idx];
+      if (q.type === 'mcq') {
+        return userAnswers[idx] === q.correctIndex ? 1 : 0;
+      } else if (q.type === 'match_injuries') {
+        let correctCount = 0;
+        q.pairs.forEach(p => {
+          if (matchedPairs[p.id] === p.id) correctCount++;
+        });
+        return Number((correctCount / q.pairs.length).toFixed(2));
+      } else if (q.type === 'writing_lined') {
+        if (!writingAuditResult) {
+          writingAuditResult = auditStudentEssay(userAnswers[idx] || '');
+        }
+        return writingAuditResult.score;
+      }
+      return 0;
+    }
+
+    // =========================================================================
+    // SPELLING, CAPITALIZATION & PUNCTUATION AUDITOR FOR BLOCK 3
+    // =========================================================================
+    function auditStudentEssay(text) {
+      const raw = String(text || '').trim();
+      const stats = getWritingStats(raw);
+      const issues = [];
+
+      // 1. Paragraph structure check
+      if (stats.paragraphCount !== 2) {
+        issues.push({
+          type: 'Paragraph Structure',
+          detail: `Expected exactly <strong>2 paragraphs</strong> (one on prevention, one on treatment), but detected <strong>${stats.paragraphCount}</strong>.`
+        });
+      }
+
+      // 2. Capitalization Checks
+      // 2a. Start of each paragraph must be uppercase
+      stats.paragraphs.forEach((p, i) => {
+        const firstLetterMatch = p.match(/[A-Za-z]/);
+        if (firstLetterMatch && firstLetterMatch[0] !== firstLetterMatch[0].toUpperCase()) {
+          issues.push({
+            type: 'Capitalization (Paragraph Start)',
+            detail: `Paragraph ${i + 1} starts with a lowercase letter (<code>"${p.slice(0, 18)}..."</code>). Always capitalize the first word of a paragraph.`
+          });
+        }
+      });
+
+      // 2b. Capitalization after sentence-ending punctuation (. ! ?)
+      const afterEndPunctRegex = /([.!?])\s+([a-z][a-zA-Z']*)/g;
+      let mCap;
+      while ((mCap = afterEndPunctRegex.exec(raw)) !== null) {
+        issues.push({
+          type: 'Capitalization (After Punctuation)',
+          detail: `Lowercase word <code>"${mCap[2]}"</code> found right after <code>"${mCap[1]}"</code>. Start every new sentence with a capital letter.`
+        });
+      }
+
+      // 2c. Standalone pronoun "i" must always be capitalized ("I")
+      const lowerIRegex = /(^|[\s("'])i(['’](?:m|ve|ll|d)\b|(?=[\s.,!?;:)"']))/g;
+      let mI;
+      let foundLowerI = false;
+      while ((mI = lowerIRegex.exec(raw)) !== null) {
+        if (!foundLowerI) {
+          issues.push({
+            type: 'Capitalization (Pronoun "I")',
+            detail: `The personal pronoun <code>"I"</code> (and contractions like <code>"I'm"</code>, <code>"I've"</code>) must always be capitalized in English.`
+          });
+          foundLowerI = true;
+        }
+      }
+
+      // 3. Punctuation Checks
+      // 3a. Each paragraph must end with terminal punctuation (. ! ?)
+      stats.paragraphs.forEach((p, i) => {
+        if (!/[.!?]["')\]]*$/.test(p)) {
+          issues.push({
+            type: 'Punctuation (Missing End Mark)',
+            detail: `Paragraph ${i + 1} does not end with terminal punctuation (<code>.</code>, <code>!</code>, or <code>?</code>).`
+          });
+        }
+      });
+
+      // 3b. Space before punctuation (e.g., "word ," or "word .")
+      const spaceBeforePunct = raw.match(/[A-Za-z]\s+[,.;:!?]/);
+      if (spaceBeforePunct) {
+        issues.push({
+          type: 'Punctuation Spacing',
+          detail: `Remove extra space before punctuation mark in <code>"${spaceBeforePunct[0]}"</code>.`
+        });
+      }
+
+      // 3c. Missing space after comma or period (excluding decimals like 3.99)
+      const missingSpaceAfterPunct = raw.match(/[A-Za-z][,.;:!?][A-Za-z]/);
+      if (missingSpaceAfterPunct) {
+        issues.push({
+          type: 'Punctuation Spacing',
+          detail: `Add a space after punctuation in <code>"${missingSpaceAfterPunct[0]}"</code>.`
+        });
+      }
+
+      // 4. Spelling Check (Common ESL & Sports/Medical Misspellings)
+      const commonMisspellings = {
+        'becouse': 'because',
+        'becuase': 'because',
+        'beacuse': 'because',
+        'befor': 'before',
+        'excersise': 'exercise',
+        'exercize': 'exercise',
+        'exersice': 'exercise',
+        'strech': 'stretch',
+        'streching': 'stretching',
+        'stretcing': 'stretching',
+        'injurie': 'injury',
+        'injurys': 'injuries',
+        'injuried': 'injured',
+        'ligamant': 'ligament',
+        'ligements': 'ligaments',
+        'muscel': 'muscle',
+        'muscels': 'muscles',
+        'mussle': 'muscle',
+        'sprian': 'sprain',
+        'sprianed': 'sprained',
+        'striain': 'strain',
+        'swolen': 'swollen',
+        'sweling': 'swelling',
+        'medecine': 'medicine',
+        'medicne': 'medicine',
+        'ibuprophen': 'ibuprofen',
+        'painkiler': 'painkiller',
+        'painkilers': 'painkillers',
+        'docter': 'doctor',
+        'hospitel': 'hospital',
+        'tratment': 'treatment',
+        'treatement': 'treatment',
+        'prevension': 'prevention',
+        'prevetion': 'prevention',
+        'hidration': 'hydration',
+        'hidratation': 'hydration',
+        'hidratate': 'hydrate',
+        'equipament': 'equipment',
+        'sholder': 'shoulder',
+        'ankel': 'ankle',
+        'knne': 'knee',
+        'temprature': 'temperature',
+        'febre': 'fever',
+        'fiever': 'fever',
+        'headach': 'headache',
+        'headake': 'headache',
+        'stomachach': 'stomachache',
+        'stomache': 'stomach',
+        'coughing': 'coughing',
+        'caugh': 'cough',
+        'sneezeing': 'sneezing',
+        'recieve': 'receive',
+        'definately': 'definitely',
+        'definitly': 'definitely',
+        'occured': 'occurred',
+        'untill': 'until',
+        'wich': 'which',
+        'whith': 'with',
+        'alot': 'a lot',
+        'impotant': 'important',
+        'importat': 'important',
+        'necessery': 'necessary',
+        'neccessary': 'necessary',
+        'recomand': 'recommend',
+        'reccomend': 'recommend',
+        'recomend': 'recommend',
+        'cruthes': 'crutches',
+        'bandaid': 'Band-Aid',
+        'dislocated': 'dislocated',
+        'dislocateed': 'dislocated',
+        'compresion': 'compression',
+        'elevetion': 'elevation'
+      };
+
+      const tokens = raw.match(/\b[A-Za-z]+\b/g) || [];
+      const foundSpellingErrors = new Set();
+
+      tokens.forEach(tok => {
+        const lower = tok.toLowerCase();
+        if (commonMisspellings[lower] && !foundSpellingErrors.has(lower)) {
+          foundSpellingErrors.add(lower);
+          issues.push({
+            type: 'Spelling Error',
+            detail: `Misspelled word <code>"${tok}"</code> → correct spelling: <strong>${commonMisspellings[lower]}</strong>.`
+          });
+        } else if (/(.)\1\1/.test(lower)) {
+          // Triple repeated letters (e.g., "goood", "sooo")
+          foundSpellingErrors.add(lower);
+          issues.push({
+            type: 'Spelling Error',
+            detail: `Repeated triple letter in <code>"${tok}"</code>. Check standard English spelling.`
+          });
+        }
+      });
+
+      // Topic relevance check (prevention + treatment keywords)
+      const hasPreventionTopic = /(prevent|prevention|warm[\s-]?up|stretch|hydrate|hydration|water|cleats|shin\s*guards|gear|rest|sleep|overtraining)/i.test(raw);
+      const hasTreatmentTopic = /(treat|treatment|ice|rest|compress|compression|elevat|elevation|rice|doctor|clinic|painkiller|ibuprofen|bandage|brace|sling|crutches|swelling|recover|recovery)/i.test(raw);
+
+      if (!hasPreventionTopic) {
+        issues.push({
+          type: 'Topic Coverage (Paragraph 1)',
+          detail: `Make sure Paragraph 1 clearly addresses <strong>how to prevent injuries</strong> (e.g., warm-up, stretching, hydration, proper gear).`
+        });
+      }
+      if (!hasTreatmentTopic) {
+        issues.push({
+          type: 'Topic Coverage (Paragraph 2)',
+          detail: `Make sure Paragraph 2 clearly addresses <strong>how to treat an injury</strong> (e.g., ice, rest, compression, elevation, painkillers, seeing a doctor).`
+        });
+      }
+
+      // Compute score out of 1.0 (deduct 0.12 per detected mechanical/spelling issue, floor at 0.30 if >=150 words)
+      let score = 1.0 - (issues.length * 0.12);
+      if (stats.wordCount < 150) score = 0;
+      else score = Math.max(0.30, Number(score.toFixed(2)));
+
+      return {
+        wordCount: stats.wordCount,
+        paragraphCount: stats.paragraphCount,
+        issues,
+        score
+      };
+    }
+
+    // =========================================================================
+    // RENDER CURRENT QUESTION (ALL 3 BLOCKS)
+    // =========================================================================
+    function renderCurrentQuestion() {
+      const q = questionsData[currentQuestionIndex];
+      const isChecked = checkedQuestions[currentQuestionIndex] || false;
+      const appContent = document.getElementById('app-content');
+      const optionLabels = ['A', 'B', 'C', 'D'];
+
+      let html = `
+        <div class="space-y-3">
+          <!-- Question Header -->
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-700 pb-2">
+            <div>
+              <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">${q.category}</span>
+              <h2 class="text-sm sm:text-base font-bold text-white">Question ${currentQuestionIndex + 1} of ${questionsData.length}</h2>
+            </div>
+            ${q.tier ? `
+              <span class="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full border ${q.videoNum === 1 ? 'bg-sky-950/80 text-sky-300 border-sky-500/50' : (q.videoNum === 2 ? 'bg-amber-950/80 text-amber-300 border-amber-500/50' : 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50')}">
+                ${q.tier}
+              </span>
+            ` : `
+              <span class="text-[11px] text-slate-400 font-semibold">
+                ${currentQuestionIndex === 25 ? 'Block 2 (Q26)' : 'Block 3 (Q27)'}
+              </span>
+            `}
+          </div>
+
+          <!-- Prompt -->
+          <p class="text-xs sm:text-sm font-bold text-white whitespace-pre-line pt-0.5 leading-relaxed">
+            ${q.prompt}
+          </p>
+      `;
+
+      // -----------------------------------------------------------------------
+      // TYPE 1: MULTIPLE CHOICE (Q1–Q25)
+      // -----------------------------------------------------------------------
+      if (q.type === 'mcq') {
+        const selectedOption = userAnswers[currentQuestionIndex];
+
+        html += `<div class="space-y-2.5 pt-1">`;
+        q.options.forEach((optText, optIdx) => {
+          let labelColor = "bg-slate-700 text-slate-200";
+          let cardStyle = "border-slate-700 hover:border-sky-400 bg-slate-800/75 hover:bg-slate-700/80";
+
+          if (selectedOption === optIdx) {
+            labelColor = "bg-sky-500 text-white";
+            cardStyle = "border-sky-400 bg-sky-700/60 ring-1 ring-sky-400";
+          }
+
+          if (isChecked) {
+            if (optIdx === q.correctIndex) {
+              labelColor = "bg-emerald-500 text-white";
+              cardStyle = "border-emerald-500 bg-emerald-900/80 ring-1 ring-emerald-400 font-medium";
+            } else if (selectedOption === optIdx && optIdx !== q.correctIndex) {
+              labelColor = "bg-red-500 text-white";
+              cardStyle = "border-red-500 bg-red-900/80";
+            } else {
+              cardStyle = "border-slate-700 opacity-50 bg-slate-800/50";
+            }
+          }
+
+          html += `
+            <button
+              onclick="selectOption(${optIdx})"
+              ${isChecked ? 'disabled' : ''}
+              class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-3 shadow-sm ${cardStyle}">
+              <span class="w-6 h-6 rounded-md font-bold text-xs flex items-center justify-center shrink-0 ${labelColor}">
+                ${optionLabels[optIdx]}
+              </span>
+              <span class="text-xs sm:text-sm text-slate-100 pt-0.5 leading-snug">
+                ${optText}
+              </span>
+            </button>
+          `;
+        });
+        html += `</div>`;
+      }
+
+      // -----------------------------------------------------------------------
+      // TYPE 2: MATCH THE 5 INJURIES TO THEIR DEFINITIONS (Q26)
+      // -----------------------------------------------------------------------
+      else if (q.type === 'match_injuries') {
+        const pairedCount = Object.keys(matchedPairs).length;
+        const usedDefIds = new Set(Object.values(matchedPairs));
+
+        html += `
+          <div class="space-y-3 pt-1">
+            <!-- Status & Reset Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 border border-slate-700 rounded-xl px-3.5 py-2 text-xs">
+              <span class="font-bold text-sky-300">
+                Connected Pairs: <strong class="text-white">${pairedCount} / ${q.pairs.length}</strong>
+                ${selectedTermId ? ' • <span class="text-amber-300">Now click the matching definition on the right!</span>' : ' • <span class="text-slate-400">Select an injury button on the left first.</span>'}
+              </span>
+              ${!isChecked && pairedCount > 0 ? `
+                <button onclick="resetAllMatches()" class="text-[11px] font-bold text-amber-300 hover:text-amber-200 underline">
+                  Reset All Links
+                </button>
+              ` : ''}
+            </div>
+
+            <!-- Two-Column Matching Board -->
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-stretch">
+              <!-- LEFT COLUMN: 5 INJURY NAME BUTTONS (5 cols) -->
+              <div class="md:col-span-5 space-y-2">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-sky-400 px-1">
+                  Injury Terms (Click to Select)
+                </span>
+                ${q.pairs.map((pair, idx) => {
+                  const isSelected = selectedTermId === pair.id;
+                  const linkedDefId = matchedPairs[pair.id];
+                  const isLinked = Boolean(linkedDefId);
+                  const linkedDefIndex = isLinked
+                    ? shuffledDefinitions.findIndex(d => d.id === linkedDefId)
+                    : -1;
+                  const linkedBadgeLetter = linkedDefIndex >= 0 ? ['A', 'B', 'C', 'D', 'E'][linkedDefIndex] : '';
+
+                  let btnClass = "border-slate-600 bg-slate-800/90 hover:border-sky-400 text-white";
+                  if (isChecked) {
+                    if (linkedDefId === pair.id) {
+                      btnClass = "border-emerald-500 bg-emerald-950/80 text-emerald-200";
+                    } else {
+                      btnClass = "border-red-500 bg-red-950/80 text-red-200";
+                    }
+                  } else if (isSelected) {
+                    btnClass = "border-amber-400 bg-amber-900/50 text-white ring-2 ring-amber-400";
+                  } else if (isLinked) {
+                    btnClass = "border-sky-400 bg-sky-900/60 text-sky-100";
+                  }
+
+                  return `
+                    <button
+                      onclick="selectInjuryTerm('${pair.id}')"
+                      ${isChecked ? 'disabled' : ''}
+                      class="w-full text-left p-3 rounded-xl border-2 transition flex items-center justify-between gap-2 shadow-sm ${btnClass}">
+                      <span class="text-xs sm:text-sm font-extrabold">${pair.term}</span>
+                      ${isLinked ? `
+                        <span class="text-[10px] font-black px-2 py-0.5 rounded-full ${isChecked ? (linkedDefId === pair.id ? 'bg-emerald-500 text-slate-950' : 'bg-red-500 text-white') : 'bg-sky-500 text-slate-950'}">
+                          → Def ${linkedBadgeLetter}
+                        </span>
+                      ` : `
+                        <span class="text-[10px] font-bold text-slate-400">Unlinked</span>
+                      `}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- RIGHT COLUMN: 5 DEFINITIONS (7 cols) -->
+              <div class="md:col-span-7 space-y-2">
+                <span class="block text-[10px] font-extrabold uppercase tracking-wider text-emerald-400 px-1">
+                  Medical Definitions (Click to Connect)
+                </span>
+                ${shuffledDefinitions.map((defObj, dIdx) => {
+                  const defLetter = ['A', 'B', 'C', 'D', 'E'][dIdx];
+                  const isUsed = usedDefIds.has(defObj.id);
+                  const ownerTermId = Object.keys(matchedPairs).find(tId => matchedPairs[tId] === defObj.id);
+                  const ownerTerm = ownerTermId ? q.pairs.find(p => p.id === ownerTermId) : null;
+
+                  let defStyle = "border-slate-700 bg-slate-900/85 hover:border-sky-400 text-slate-200";
+                  if (isChecked) {
+                    if (ownerTermId === defObj.id) {
+                      defStyle = "border-emerald-500 bg-emerald-950/75 text-emerald-100";
+                    } else {
+                      defStyle = "border-red-500 bg-red-950/75 text-red-100";
+                    }
+                  } else if (isUsed) {
+                    defStyle = "border-sky-500/80 bg-sky-950/60 text-sky-100";
+                  } else if (selectedTermId) {
+                    defStyle = "border-amber-400/70 bg-slate-800/90 hover:border-amber-300 text-white";
+                  }
+
+                  return `
+                    <button
+                      onclick="selectInjuryDefinition('${defObj.id}')"
+                      ${isChecked ? 'disabled' : ''}
+                      class="w-full text-left p-3 rounded-xl border-2 transition flex items-start gap-2.5 shadow-sm ${defStyle}">
+                      <span class="w-6 h-6 rounded-md font-extrabold text-xs flex items-center justify-center shrink-0 ${isUsed ? 'bg-sky-500 text-slate-950' : 'bg-slate-700 text-slate-200'}">
+                        ${defLetter}
+                      </span>
+                      <div class="flex-1 text-xs leading-snug">
+                        <p>${defObj.definition}</p>
+                        ${ownerTerm ? `
+                          <span class="inline-block mt-1 text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-slate-950/80 text-sky-300 border border-sky-500/40">
+                            Linked to: ${ownerTerm.term}
+                          </span>
+                        ` : ''}
+                      </div>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // TYPE 3: GUIDED WRITING PRODUCTION IN LINED TEXT BOX (Q27)
+      // - Minimum 150 words
+      // - Must have 2 paragraphs
+      // - "Submit Answer" button HIDDEN until wordCount >= 150 AND paragraphCount === 2
+      // -----------------------------------------------------------------------
+      else if (q.type === 'writing_lined') {
+        const currentText = userAnswers[currentQuestionIndex] || '';
+        const stats = getWritingStats(currentText);
+        const meetsWords = stats.wordCount >= 150;
+        const meetsParas = stats.paragraphCount === 2;
+        const readyToSubmit = meetsWords && meetsParas;
+
+        html += `
+          <div class="space-y-3 pt-1">
+            <!-- Live Word & Paragraph Status Bar -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 bg-slate-900/95 border border-slate-700 rounded-xl p-2.5 text-xs">
+              <div class="bg-slate-950/90 border ${meetsWords ? 'border-emerald-500/70' : 'border-amber-500/60'} rounded-lg px-3 py-1.5 flex items-center justify-between">
+                <span class="text-slate-400 font-bold">Word Count:</span>
+                <span class="font-black ${meetsWords ? 'text-emerald-400' : 'text-amber-300'}">${stats.wordCount} / 150 min</span>
+              </div>
+              <div class="bg-slate-950/90 border ${meetsParas ? 'border-emerald-500/70' : 'border-amber-500/60'} rounded-lg px-3 py-1.5 flex items-center justify-between">
+                <span class="text-slate-400 font-bold">Paragraphs:</span>
+                <span class="font-black ${meetsParas ? 'text-emerald-400' : 'text-amber-300'}">${stats.paragraphCount} / 2 required</span>
+              </div>
+              <div class="col-span-2 sm:col-span-1 bg-slate-950/90 border ${readyToSubmit ? 'border-emerald-500' : 'border-slate-700'} rounded-lg px-3 py-1.5 flex items-center justify-center text-center">
+                <span class="text-[11px] font-extrabold ${readyToSubmit ? 'text-emerald-300' : 'text-slate-400'}">
+                  ${readyToSubmit ? '✓ Ready to Submit!' : 'Keep writing to unlock Submit'}
+                </span>
+              </div>
+            </div>
+
+            <!-- Standard Lined Notebook Writing Box -->
+            <div class="rounded-2xl border-2 ${isChecked ? 'border-emerald-500' : 'border-sky-500/80'} overflow-hidden shadow-inner bg-slate-950">
+              <div class="bg-slate-900 px-3.5 py-1.5 border-b border-slate-700 flex items-center justify-between text-[11px]">
+                <span class="font-extrabold uppercase tracking-wider text-sky-300">
+                  ✍️ Notebook Writing Sheet (2 Paragraphs • Min. 150 Words)
+                </span>
+                <span class="text-slate-400">Press Enter between Paragraph 1 &amp; Paragraph 2</span>
+              </div>
+              <textarea
+                id="essay-lined-input"
+                rows="11"
+                oninput="handleWritingInput(this.value)"
+                ${isChecked ? 'disabled' : ''}
+                placeholder="Paragraph 1: Start here by explaining how soccer players can prevent injuries before and during games...&#10;&#10;Paragraph 2: Start here by explaining how to treat an injury properly if it happens..."
+                class="w-full lined-writing-box focus:outline-none select-text">${escapeHtml(currentText)}</textarea>
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // FEEDBACK PANEL AFTER CLICKING "CHECK" / "SUBMIT ANSWER"
+      // -----------------------------------------------------------------------
+      if (isChecked) {
+        const score = checkQuestionScore(currentQuestionIndex);
+        const isFullHit = score >= 0.95;
+
+        let feedbackHeader = isFullHit ? 'Excellent Work!' : 'Review & Feedback';
+        let extraDetails = q.explanation || '';
+
+        if (q.type === 'mcq') {
+          feedbackHeader = isFullHit ? 'Correct Answer!' : 'Incorrect Answer!';
+          extraDetails = `The correct option is <strong>${optionLabels[q.correctIndex]}</strong>.<br><br>${q.explanation}`;
+        } else if (q.type === 'match_injuries') {
+          const correctPairsCount = q.pairs.filter(p => matchedPairs[p.id] === p.id).length;
+          feedbackHeader = correctPairsCount === 5
+            ? 'All 5 Injuries Matched Accurately!'
+            : `Matched ${correctPairsCount} of 5 Injuries Correctly`;
+          extraDetails = `
+            <div class="space-y-1 mb-2">
+              ${q.pairs.map(p => {
+                const isRight = matchedPairs[p.id] === p.id;
+                return `<div>${isRight ? '✅' : '❌'} <strong>${p.term}:</strong> ${p.definition}</div>`;
+              }).join('')}
+            </div>
+            ${q.explanation}
+          `;
+        } else if (q.type === 'writing_lined') {
+          const audit = writingAuditResult || auditStudentEssay(userAnswers[currentQuestionIndex] || '');
+          feedbackHeader = audit.issues.length === 0
+            ? `Outstanding Writing! (${audit.wordCount} Words • 0 Mechanical Errors)`
+            : `Writing Audit Complete (${audit.wordCount} Words • ${audit.issues.length} Item(s) to Polish)`;
+
+          if (audit.issues.length === 0) {
+            extraDetails = `
+              <p class="mb-2">Your two-paragraph composition met the <strong>150-word minimum</strong> (${audit.wordCount} words), followed proper capitalization, ended every sentence with clear punctuation, and used accurate medical &amp; sports vocabulary!</p>
+              <p class="text-emerald-300 font-bold">Teacher VAR Check: Read both paragraphs aloud with your teacher to check pronunciation and natural phrasing.</p>
+            `;
+          } else {
+            extraDetails = `
+              <p class="mb-2">Here is your detailed check on <strong>spelling, capitalization, and punctuation</strong>:</p>
+              <ul class="list-disc pl-5 space-y-1 mb-2">
+                ${audit.issues.map(iss => `<li><strong>[${iss.type}]</strong> ${iss.detail}</li>`).join('')}
+              </ul>
+              <p class="text-amber-200 font-semibold">Tip: Review these corrections with your teacher and read your paragraphs aloud!</p>
+            `;
+          }
+        }
+
+        html += `
+          <div class="mt-3 p-3.5 rounded-xl border-2 ${isFullHit ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-amber-950/90 border-amber-500 text-amber-100'} shadow-md">
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-base">${isFullHit ? '✅' : '🔎'}</span>
+              <h3 class="font-bold text-xs sm:text-sm uppercase">${feedbackHeader}</h3>
+            </div>
+            <div class="text-xs sm:text-sm leading-relaxed border-t border-white/15 pt-2">
+              ${extraDetails}
+            </div>
+          </div>
+        `;
+      }
+
+      // -----------------------------------------------------------------------
+      // BOTTOM ACTION BAR: PREVIOUS | CHECK / SUBMIT ANSWER | NEXT / FINISH
+      // Note: For Block 3 (writing_lined), the Submit Answer button MUST NOT
+      // appear until the student writes >= 150 words and 2 paragraphs.
+      // -----------------------------------------------------------------------
+      const canVerify = !isChecked && isQuestionAnswered(currentQuestionIndex);
+      const isWritingBlock = q.type === 'writing_lined';
+
+      let centerActionBtnHtml = '';
+      if (isWritingBlock) {
+        if (!isChecked && canVerify) {
+          centerActionBtnHtml = `
+            <button
+              id="submit-writing-btn"
+              onclick="checkAnswer()"
+              class="bg-gradient-to-r from-emerald-500 to-emerald-700 hover:from-emerald-600 hover:to-emerald-800 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+              Submit Answer
+            </button>
+          `;
+        } else if (isChecked) {
+          centerActionBtnHtml = `
+            <span class="text-[11px] font-extrabold uppercase text-emerald-300 px-3 py-1 rounded-full bg-emerald-950/80 border border-emerald-500/50">
+              ✓ Submitted
+            </span>
+          `;
+        } else {
+          // Hidden until >= 150 words and 2 paragraphs
+          centerActionBtnHtml = `<span id="submit-placeholder"></span>`;
+        }
+      } else {
+        centerActionBtnHtml = `
+          <button
+            id="check-btn"
+            onclick="checkAnswer()"
+            ${!canVerify ? 'disabled' : ''}
+            class="bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 disabled:opacity-40 text-white border-2 border-white font-bold py-2 px-6 rounded-full text-xs transition shadow-lg uppercase">
+            Check
+          </button>
+        `;
+      }
+
+      html += `
+        <div class="flex items-center justify-between gap-2 pt-3 border-t border-slate-700 mt-4">
+          <button
+            onclick="prevQuestion()"
+            ${currentQuestionIndex === 0 ? 'disabled' : ''}
+            class="bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+            ◄ Previous
+          </button>
+
+          ${centerActionBtnHtml}
+
+          ${currentQuestionIndex < questionsData.length - 1 ? `
+            <button
+              onclick="nextQuestion()"
+              class="bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2 px-4 rounded-full text-xs transition shadow">
+              Next ►
+            </button>
+          ` : `
+            <button
+              onclick="showResultsSummary()"
+              class="bg-emerald-600 hover:bg-emerald-700 text-white border-2 border-white font-bold py-2 px-4 rounded-full text-xs transition shadow uppercase">
+              Finish
+            </button>
+          `}
+        </div>
+      `;
+
+      appContent.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // =========================================================================
+    // INTERACTION HANDLERS
+    // =========================================================================
+    function selectOption(optIdx) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = optIdx;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Block 2 Matching Handlers (Q26)
+    function selectInjuryTerm(termId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      if (selectedTermId === termId) {
+        selectedTermId = null;
+      } else {
+        selectedTermId = termId;
+      }
+      renderCurrentQuestion();
+    }
+
+    function selectInjuryDefinition(defId) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      if (!selectedTermId) return;
+
+      // If another term was already linked to this definition, unlink it first
+      Object.keys(matchedPairs).forEach(tId => {
+        if (matchedPairs[tId] === defId) {
+          delete matchedPairs[tId];
+        }
+      });
+
+      matchedPairs[selectedTermId] = defId;
+      selectedTermId = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function resetAllMatches() {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      matchedPairs = {};
+      selectedTermId = null;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    // Block 3 Lined Writing Handler (Q27)
+    // Updates counters smoothly without losing textarea cursor position
+    function handleWritingInput(val) {
+      if (checkedQuestions[currentQuestionIndex]) return;
+      userAnswers[currentQuestionIndex] = val;
+
+      const stats = getWritingStats(val);
+      const meetsWords = stats.wordCount >= 150;
+      const meetsParas = stats.paragraphCount === 2;
+      const readyToSubmit = meetsWords && meetsParas;
+
+      // Re-render cleanly while preserving cursor selection inside textarea
+      const textarea = document.getElementById('essay-lined-input');
+      const selStart = textarea ? textarea.selectionStart : val.length;
+      const selEnd = textarea ? textarea.selectionEnd : val.length;
+
+      renderQuestionMenu();
+      renderCurrentQuestion();
+
+      const newTextarea = document.getElementById('essay-lined-input');
+      if (newTextarea) {
+        newTextarea.focus();
+        newTextarea.setSelectionRange(selStart, selEnd);
+      }
+    }
+
+    function checkAnswer() {
+      if (!isQuestionAnswered(currentQuestionIndex)) return;
+      const q = questionsData[currentQuestionIndex];
+      if (q.type === 'writing_lined') {
+        writingAuditResult = auditStudentEssay(userAnswers[currentQuestionIndex] || '');
+      }
+      checkedQuestions[currentQuestionIndex] = true;
+      renderQuestionMenu();
+      renderCurrentQuestion();
+    }
+
+    function prevQuestion() {
+      if (currentQuestionIndex > 0) {
+        jumpToQuestion(currentQuestionIndex - 1);
+      }
+    }
+
+    function nextQuestion() {
+      if (currentQuestionIndex < questionsData.length - 1) {
+        jumpToQuestion(currentQuestionIndex + 1);
+      }
+    }
+
+    // =========================================================================
+    // FINAL PERFORMANCE REPORT
+    // =========================================================================
+    function showResultsSummary() {
+      document.getElementById('block1-video-wrapper').classList.add('hidden');
+      const vid = document.getElementById('lesson4-video');
+      if (vid) vid.pause();
+
+      let totalPoints = 0;
+      questionsData.forEach((q, idx) => {
+        totalPoints += checkQuestionScore(idx);
+      });
+
+      const totalQuestions = questionsData.length;
+      const percentage = ((totalPoints / totalQuestions) * 100).toFixed(1);
+      const scoreOutOfTen = ((totalPoints / totalQuestions) * 10).toFixed(1);
+      const writingStats = getWritingStats(userAnswers[26] || '');
+
+      const appContent = document.getElementById('app-content');
+      appContent.innerHTML = `
+        <div class="space-y-4 text-center py-2">
+          <div class="bg-slate-800/80 border border-sky-500/50 rounded-2xl p-3.5 shadow-sm">
+            <span class="text-[10px] font-extrabold uppercase text-sky-400 tracking-wider">USA Soccer Camp Prep • Lesson 4 Complete</span>
+            <h2 class="text-base sm:text-lg font-bold text-white mt-0.5">Medical Clinic, Injuries &amp; Recovery Report</h2>
+          </div>
+
+          <div class="bg-slate-900/90 text-white rounded-2xl p-5 shadow-xl border-2 border-sky-500 flex flex-col items-center justify-center">
+            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest">Overall Score</span>
+            <div class="text-3xl sm:text-4xl font-black text-sky-400 my-1">${scoreOutOfTen} <span class="text-base text-slate-400 font-normal">/ 10.0</span></div>
+            <p class="text-xs text-slate-300 font-medium">Accuracy: <strong class="text-white">${percentage}%</strong> (${totalPoints.toFixed(1)} of ${totalQuestions} points)</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-left">
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-sky-400">Block 1 (Q1–Q25)</span>
+              <p class="text-xs text-slate-200 mt-1">3-Video Listening Challenge (Pharmacy, Doctor Visit &amp; Injuries)</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-amber-400">Block 2 (Q26)</span>
+              <p class="text-xs text-slate-200 mt-1">5 Sports Injuries Matched to Medical Definitions</p>
+            </div>
+            <div class="bg-slate-800/80 border border-slate-700 p-3 rounded-xl">
+              <span class="text-[10px] font-extrabold uppercase text-emerald-400">Block 3 (Q27)</span>
+              <p class="text-xs text-slate-200 mt-1">2-Paragraph Essay: <strong>${writingStats.wordCount} words</strong> written (${writingStats.paragraphCount} paragraphs)</p>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-3 border-t border-slate-700">
+            <button onclick="startQuiz()" class="w-full sm:w-auto bg-gradient-to-r from-sky-500 to-sky-700 hover:from-sky-600 hover:to-sky-800 text-white border-2 border-white font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
+              🔄 Restart Quiz (New Random Order)
+            </button>
+            <button onclick="goToMenu()" class="w-full sm:w-auto bg-slate-700 hover:bg-slate-600 text-white border border-slate-500 font-bold py-2.5 px-6 rounded-full text-xs transition shadow">
+              🏠 Back to Instructions
+            </button>
+          </div>
+        </div>
+      `;
+    }
+  </script>
+</body>
+</html>
